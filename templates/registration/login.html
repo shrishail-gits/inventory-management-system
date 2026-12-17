@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block auth_content %}
+<div class="login-page"><div class="login-card"><a class="brand login-brand" href="#"><span class="brand-mark">S</span><span>StockPilot<small>INVENTORY</small></span></a><p class="eyebrow">WELCOME BACK</p><h1>Sign in to your workspace</h1><p class="muted">Manage products, stock and sales in one place.</p>
+<form method="post" class="form-stack">{% csrf_token %}
+  {% if form.errors %}<div class="form-error">Please check your username and password.</div>{% endif %}
+  <label>Username<input type="text" name="username" autofocus required autocomplete="username"></label>
+  <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="btn btn-primary btn-wide" type="submit">Sign in →</button>
+</form><small class="muted login-note">Use the administrator account created with createsuperuser.</small></div></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Stock movements{% endblock %}
+{% block page_heading %}Stock movements{% endblock %}
+{% block content %}<div class="page-intro"><div><p class="eyebrow">INVENTORY CONTROL</p><h1>Stock movements</h1><p class="muted">History of stock added and removed.</p></div></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Product</th><th>Movement</th><th>Quantity</th><th>Note</th><th>Recorded by</th><th>Date</th></tr></thead><tbody>{% for movement in movements %}<tr><td><strong>{{ movement.product.name }}</strong></td><td>{% if movement.movement_type == 'IN' %}<span class="pill pill-success">Stock in</span>{% else %}<span class="pill pill-warning">Stock out</span>{% endif %}</td><td>{{ movement.quantity }}</td><td>{{ movement.note|default:"—" }}</td><td>{{ movement.created_by|default:"System" }}</td><td>{{ movement.created_at|date:"d M Y, H:i" }}</td></tr>{% empty %}<tr><td colspan="6"><div class="empty-state"><strong>No movements recorded</strong></div></td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}

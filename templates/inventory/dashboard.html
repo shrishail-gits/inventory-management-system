@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="eyebrow">OVERVIEW</p><h1>Good to see you, {{ user.username }}.</h1><p class="muted">Here's what's happening with your inventory today.</p></div><a class="btn btn-primary" href="{% url 'product_create' %}">＋ Add product</a></div>
+<div class="stats-grid">
+  <article class="stat-card"><div class="stat-top"><span>Total products</span><span class="stat-icon blue">▤</span></div><strong>{{ product_count }}</strong><small>Products in catalogue</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Units in stock</span><span class="stat-icon violet">▦</span></div><strong>{{ total_units }}</strong><small>Across all products</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Inventory value</span><span class="stat-icon green">₹</span></div><strong>₹{{ inventory_value|floatformat:2 }}</strong><small>Based on cost price</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Low stock items</span><span class="stat-icon orange">!</span></div><strong>{{ low_stock_count }}</strong><small>At or below reorder level</small></article>
+</div>
+<div class="content-grid">
+  <section class="panel"><div class="panel-heading"><div><h2>Low stock alerts</h2><p class="muted">Products that need attention</p></div><a class="text-link" href="{% url 'product_list' %}">View all →</a></div>
+  {% if low_stock_products %}<div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Available</th><th>Status</th></tr></thead><tbody>{% for product in low_stock_products %}<tr><td><strong>{{ product.name }}</strong><small class="cell-sub">{{ product.category }}</small></td><td>{{ product.sku }}</td><td>{{ product.quantity }}</td><td><span class="pill pill-warning">Low stock</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"> <span>✓</span><strong>All stocked up</strong><p>No low-stock products right now.</p></div>{% endif %}
+  </section>
+  <section class="panel"><div class="panel-heading"><div><h2>This month's sales</h2><p class="muted">Revenue recorded this month</p></div></div><div class="sales-highlight"><span>₹</span><strong>{{ monthly_sales|floatformat:2 }}</strong><small>Recorded sales total</small></div><a class="btn btn-secondary btn-wide" href="{% url 'sales_list' %}">View sales history</a></section>
+</div>
+<section class="panel recent-panel"><div class="panel-heading"><div><h2>Recent sales</h2><p class="muted">Latest transactions</p></div><a class="text-link" href="{% url 'sales_list' %}">All sales →</a></div>
+{% if recent_sales %}<div class="table-wrap"><table><thead><tr><th>Product</th><th>Quantity</th><th>Customer</th><th>Total</th><th>Date</th></tr></thead><tbody>{% for sale in recent_sales %}<tr><td><strong>{{ sale.product.name }}</strong></td><td>{{ sale.quantity }}</td><td>{{ sale.customer_name|default:"Walk-in" }}</td><td>₹{{ sale.total_amount|floatformat:2 }}</td><td>{{ sale.sold_at|date:"d M Y, H:i" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><span>↗</span><strong>No sales recorded yet</strong><p>Record a sale from the products page.</p></div>{% endif %}
+</section>
+{% endblock %}

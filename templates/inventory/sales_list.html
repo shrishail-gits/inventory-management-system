@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Sales{% endblock %}
+{% block page_heading %}Sales{% endblock %}
+{% block content %}<div class="page-intro"><div><p class="eyebrow">TRANSACTIONS</p><h1>Sales history</h1><p class="muted">Review recorded sales.</p></div><div class="total-chip">Total recorded: <strong>₹{{ total|floatformat:2 }}</strong></div></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Sale ID</th><th>Product</th><th>Quantity</th><th>Unit price</th><th>Total</th><th>Customer</th><th>Sold at</th></tr></thead><tbody>{% for sale in sales %}<tr><td>#{{ sale.pk }}</td><td><strong>{{ sale.product.name }}</strong></td><td>{{ sale.quantity }}</td><td>₹{{ sale.unit_price }}</td><td>₹{{ sale.total_amount }}</td><td>{{ sale.customer_name|default:"Walk-in" }}</td><td>{{ sale.sold_at|date:"d M Y, H:i" }}</td></tr>{% empty %}<tr><td colspan="7"><div class="empty-state"><span>↗</span><strong>No sales yet</strong><p>Record your first sale from the products page.</p></div></td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}

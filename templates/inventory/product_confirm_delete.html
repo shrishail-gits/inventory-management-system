@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Delete product{% endblock %}
+{% block page_heading %}Delete product{% endblock %}
+{% block content %}<section class="panel confirm-panel"><div class="warning-symbol">!</div><h1>Delete {{ product.name }}?</h1><p class="muted">This will permanently delete this product and its stock movement history. Products with recorded sales cannot be deleted.</p><form method="post">{% csrf_token %}<div class="form-actions"><a class="btn btn-secondary" href="{% url 'product_list' %}">Cancel</a><button class="btn btn-danger" type="submit">Yes, delete product</button></div></form></section>{% endblock %}

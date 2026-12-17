@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Record sale{% endblock %}
+{% block page_heading %}Record sale{% endblock %}
+{% block content %}<div class="page-intro"><div><p class="eyebrow">SALES</p><h1>Record a sale</h1><p class="muted">{{ product.name }} · Available: {{ product.quantity }} · Unit price: ₹{{ product.selling_price }}</p></div><a class="btn btn-secondary" href="{% url 'product_list' %}">← Back</a></div>
+<section class="panel form-panel"><form method="post" class="form-stack">{% csrf_token %}{% for field in form %}<div class="field"><label>{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}<div class="form-actions"><a class="btn btn-secondary" href="{% url 'product_list' %}">Cancel</a><button class="btn btn-primary" type="submit">Confirm sale</button></div></form></section>{% endblock %}
